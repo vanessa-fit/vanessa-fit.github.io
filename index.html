@@ -301,6 +301,22 @@ footer { color: var(--muted); }
 @media print {
   html, body { background: #fbf6ee !important; }
 }
+
+/* Móvil: nada se sale de la pantalla; foto a sangre que se funde con el fondo, como en /links */
+.hero-grid > * { min-width: 0; }
+body { overflow-x: clip; }
+@media (max-width: 900px) {
+  .hero h1 { font-size: clamp(32px, 9.4vw, 64px); }
+  .hero-top { position: relative; z-index: 2; }
+  .hero-grid { padding-top: 0; }
+  .hero-photo { max-width: none; width: calc(100% + var(--gut-l) + var(--gut-r)); margin: 8px calc(-1 * var(--gut-r)) -40px calc(-1 * var(--gut-l)); }
+  .hero-photo img { border-radius: 0; aspect-ratio: 4 / 5; object-position: 50% 30%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 62%, rgba(0,0,0,.5) 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 62%, rgba(0,0,0,.5) 82%, transparent 100%); }
+  .hero-photo::after { display: none; }
+  .from-price { left: var(--gut-l); bottom: 24%; }
+}
+@media (max-width: 520px) { h2, .contact h2 { font-size: clamp(28px, 8.6vw, 48px); } h3 { overflow-wrap: break-word; } }
 </style>
 
 <header class="hero">

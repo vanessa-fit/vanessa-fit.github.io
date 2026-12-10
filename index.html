@@ -316,10 +316,11 @@ html, body { overflow-x: clip; }
   .hero-top { padding-top: 14px; padding-bottom: 12px; }
   .hero-grid { padding-top: 0; text-align: center; }
   .hero-grid > div:first-child { position: relative; z-index: 2; }
-  .hero-photo { order: -1; max-width: none; width: 100vw; margin: 0 0 -64px calc(50% - 50vw); }
-  .hero-photo img { border-radius: 0; aspect-ratio: 4 / 5; max-height: 82svh; object-position: 50% 22%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,.45) 84%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,.45) 84%, transparent 100%); }
+  .hero-photo { order: -1; max-width: none; width: 100vw; margin: 0 0 -14px calc(50% - 50vw); }
+  .hero-photo img { border-radius: 0; aspect-ratio: 4 / 5; max-height: 82svh; object-position: 50% 85%;
+    /* bruma suave sobre los tobillos y los tacones: se ven, pero velados */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0,0,0,.62) 91%, rgba(0,0,0,.4) 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0,0,0,.62) 91%, rgba(0,0,0,.4) 100%); }
   .hero-photo::after { display: none; }
   .from-price { left: var(--gut-l); bottom: 26%; }
   .hero h1 { font-size: clamp(30px, 9vw, 60px); }
@@ -352,7 +353,7 @@ html, body { overflow-x: clip; }
       </div>
     </div>
     <div class="hero-photo">
-      <img src="img/hero-mundial.jpg" alt="Vanessa Azuaje con su trofeo y medalla del IFBB Pro World Championships">
+      <img src="img/hero-mundial-fondo.jpg" alt="Vanessa Azuaje con su trofeo y medalla del IFBB Pro World Championships">
       <div class="from-price"><small>Desde</small><b class="gold">160$</b> <small>USD / mes</small></div>
     </div>
   </div>

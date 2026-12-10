@@ -302,19 +302,27 @@ footer { color: var(--muted); }
   html, body { background: #fbf6ee !important; }
 }
 
-/* Móvil: nada se sale de la pantalla; foto a sangre que se funde con el fondo, como en /links */
+/* Móvil: nada se sale de la pantalla; portada como vanessa-fit.com/links:
+   foto a sangre arriba que se funde con el fondo, y el texto centrado debajo */
 .hero-grid > * { min-width: 0; }
-body { overflow-x: clip; }
+html, body { overflow-x: clip; }
+.hero h1 { font-size: clamp(44px, 5.4vw, 80px); }
 @media (max-width: 900px) {
-  .hero h1 { font-size: clamp(32px, 9.4vw, 64px); }
-  .hero-top { position: relative; z-index: 2; }
-  .hero-grid { padding-top: 0; }
-  .hero-photo { max-width: none; width: calc(100% + var(--gut-l) + var(--gut-r)); margin: 8px calc(-1 * var(--gut-r)) -40px calc(-1 * var(--gut-l)); }
-  .hero-photo img { border-radius: 0; aspect-ratio: 4 / 5; object-position: 50% 30%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 62%, rgba(0,0,0,.5) 82%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 62%, rgba(0,0,0,.5) 82%, transparent 100%); }
+  .hero-top { padding-top: 14px; padding-bottom: 12px; }
+  .hero-grid { padding-top: 0; text-align: center; }
+  .hero-grid > div:first-child { position: relative; z-index: 2; }
+  .hero-photo { order: -1; max-width: none; width: 100vw; margin: 0 0 -64px calc(50% - 50vw); }
+  .hero-photo img { border-radius: 0; aspect-ratio: 4 / 5; max-height: 82svh; object-position: 50% 22%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,.45) 84%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,.45) 84%, transparent 100%); }
   .hero-photo::after { display: none; }
-  .from-price { left: var(--gut-l); bottom: 24%; }
+  .from-price { left: var(--gut-l); bottom: 26%; }
+  .hero h1 { font-size: clamp(30px, 9vw, 60px); }
+  .hero h1 span { display: block; }
+  .hero .who { margin-left: auto; margin-right: auto; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+  .hero-cta .btn-ghost { display: inline-flex; }
 }
 @media (max-width: 520px) { h2, .contact h2 { font-size: clamp(28px, 8.6vw, 48px); } h3 { overflow-wrap: break-word; } }
 </style>

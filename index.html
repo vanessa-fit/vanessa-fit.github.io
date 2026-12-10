@@ -331,6 +331,22 @@ html, body { overflow-x: clip; }
   .hero-cta .btn-ghost { display: inline-flex; }
 }
 @media (max-width: 520px) { h2, .contact h2 { font-size: clamp(28px, 8.6vw, 48px); } h3 { overflow-wrap: break-word; } }
+
+/* Franja de logros igual que en vanessa-fit.com: sin caja, línea dorada fina arriba, centrado, separadores dorados */
+.creds { position: relative; background: transparent; border: 0; padding: 8px 0 18px; }
+.creds::before { content: ''; position: absolute; top: 0; left: 50%; width: min(860px, 82%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(184, 131, 47, .6), transparent); }
+.creds ul { align-items: start; display: grid; grid-template-columns: repeat(2, 1fr); max-width: 980px; padding-block: 0; row-gap: 0; }
+.creds li, .creds li:first-child, .creds li:nth-child(3) { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 8px; text-align: center; border: 0; }
+.creds li:nth-child(odd)::after { content: ''; position: absolute; right: 0; top: 22%; bottom: 22%; width: 1px; background: linear-gradient(180deg, transparent, rgba(184, 131, 47, .45), transparent); }
+.creds b { font-size: 38px; font-weight: 500; line-height: 1; }
+.creds span { margin: 0; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); max-width: 22ch; line-height: 1.5; }
+@media (min-width: 720px) {
+  .creds { padding: 14px 0 30px; }
+  .creds ul { grid-template-columns: repeat(4, 1fr); }
+  .creds li, .creds li:first-child, .creds li:nth-child(3) { padding: 26px 12px; }
+  .creds li:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 22%; bottom: 22%; width: 1px; background: linear-gradient(180deg, transparent, rgba(184, 131, 47, .45), transparent); }
+  .creds b { font-size: 46px; }
+}
 </style>
 
 <header class="hero">
@@ -361,10 +377,10 @@ html, body { overflow-x: clip; }
 
 <section class="creds" aria-label="Trayectoria">
   <ul class="wrap">
-    <li><b class="gold">3×</b><span>Campeona Mundial</span></li>
-    <li><b class="gold">IFBB</b><span>Wellness Elite Pro · 5 años de trayectoria</span></li>
-    <li><b class="gold">25+</b><span>Medallas de oro nacionales e internacionales</span></li>
-    <li><b class="gold">9</b><span>Años como entrenadora personal</span></li>
+    <li><b class="gold">3×</b><span>Campeona mundial</span></li>
+    <li><b class="gold">IFBB</b><span>Wellness Elite Pro</span></li>
+    <li><b class="gold">25+</b><span>Medallas de oro</span></li>
+    <li><b class="gold">9</b><span>Años como entrenadora</span></li>
   </ul>
 </section>
 
